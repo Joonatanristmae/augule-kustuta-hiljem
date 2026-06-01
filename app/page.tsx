@@ -1,65 +1,256 @@
-import Image from "next/image";
+import Image from 'next/image'
+import AutoScrollCarousel from '../components/AutoScrollCarousel'
+import AnimatedCounter from '../components/AnimatedCounter'
 
 export default function Home() {
+  const topRowLogos = [
+    { src: '/reklaampartnerid/autosõit.svg', alt: 'Autosõit' },
+    { src: '/reklaampartnerid/tallinna ülikool.svg', alt: 'Tallinna Ülikool' },
+    { src: '/reklaampartnerid/tallinna_ehituskool_logo_vector_mp.svg', alt: 'Tallinna Ehituskool' },
+    { src: '/reklaampartnerid/tartu ülikool.svg', alt: 'Tartu Ülikool' },
+    { src: '/reklaampartnerid/kaitsevägi.svg', alt: 'Kaitsevägi' },
+    { src: '/reklaampartnerid/peaasi.svg', alt: 'MTÜ Peaasi' },
+    { src: '/reklaampartnerid/bfm-kaksik-eng.svg', alt: 'BFM' }
+  ]
+  const bottomRowLogos =  [
+    { src: '/reklaampartnerid/okoloogia-ja-maateaduste-instituut.png', alt: 'Ökoloogia ja maateaduste instituut' },
+    { src: '/reklaampartnerid/johan_skytte.png', alt: 'Johan Skytte' },
+    { src: '/reklaampartnerid/venividivici.png', alt: 'VeniVidiVici' },
+    { src: '/reklaampartnerid/üti.png', alt: 'ÜTI' },
+    { src: '/reklaampartnerid/tktk.png', alt: 'Tallinna Tehnikakõrgkool' },
+    { src: '/reklaampartnerid/tallinna tervishoiu kõrgkool.png', alt: 'Tallinna Tervishoiu Kõrgkool' },
+  ]
+
+  const schoolLogos = [
+    { src: '/koolid/gag-logo.svg', alt: 'Gustav Adolfi Gümnaasium' },
+    { src: '/koolid/loksa-logo.svg', alt: 'Loksa Gümnaasium' },
+    { src: '/koolid/kehra-logo.svg', alt: 'Kehra Gümnaasium' },
+    { src: '/koolid/tamme-logo.svg', alt: 'Tartu Tamme Kool' },
+    { src: '/koolid/hugo-logo.svg', alt: 'Hugo Treffneri Gümnaasium' },
+    { src: '/koolid/peterson-logo.svg', alt: 'Tartu Karlova Kool / Peterson' },
+    { src: '/koolid/laagna-logo.svg', alt: 'Laagna Gümnaasium' },
+    { src: '/koolid/mustamäe-logo-1.svg', alt: 'Mustamäe Gümnaasium' },
+    { src: '/koolid/westholm-logo.svg', alt: 'Tallinna Westholmi Gümnaasium' },
+    { src: '/koolid/arte-logo.svg', alt: 'Tallinna Arte Gümnaasium' },
+    { src: '/koolid/härma-logo.svg', alt: 'Miina Härma Gümnaasium' },
+    { src: '/koolid/taiskasvanute-tartu-logo.svg', alt: 'Tartu Täiskasvanute Gümnaasium' },
+    { src: '/koolid/lähte-logo.svg', alt: 'Lähte Kool' },
+    { src: '/koolid/nõo-logo.svg', alt: 'Nõo Reaalgümnaasium' },
+    { src: '/koolid/merekool-logo.svg', alt: 'Merekool' },
+    { src: '/koolid/annelinna-logo.svg', alt: 'Annelinna Gümnaasium' },
+    { src: '/koolid/jaan poska gümnaasium 1.svg', alt: 'Jaan Poska Gümnaasium' },
+    { src: '/koolid/keila-logo.svg', alt: 'Keila Kool' },
+    { src: '/koolid/pelgulinna-logo.svg', alt: 'Pelgulinna Gümnaasium' },
+    { src: '/koolid/luunja-logo.svg', alt: 'Luunja Kool' },
+    { src: '/koolid/mustamäe-logo.svg', alt: 'Mustamäe Kool' },
+    { src: '/koolid/kose-logo.svg', alt: 'Kose Gümnaasium' },
+    { src: '/koolid/vanalinna-täiskasvanute-logo.svg', alt: 'Vanalinna Täiskasvanute Gümnaasium' },
+    { src: '/koolid/tabasalu-logo.svg', alt: 'Tabasalu Kool' },
+    { src: '/koolid/elva-logo.svg', alt: 'Elva Gümnaasium' },
+    { src: '/koolid/õismäe-logo.svg', alt: 'Õismäe Kool' },
+    { src: '/koolid/ülenurme-logo.svg', alt: 'Ülenurme Gümnaasium' },
+    { src: '/koolid/rõngu-logo.svg', alt: 'Rõngu Keskkool' },
+  ]
+
+  const schoolMidpoint = Math.ceil(schoolLogos.length / 2)
+  const schoolTopRow = schoolLogos.slice(0, schoolMidpoint)
+  const schoolBottomRow = schoolLogos.slice(schoolMidpoint)
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <main className="min-h-screen bg-slate-50 text-slate-900">
+      <section className="border-b border-slate-200/80 bg-white">
+        <div className="mx-auto flex max-w-5xl flex-col items-center gap-10 px-4 py-24 md:flex-row md:items-start">
+          <div className="flex-1 space-y-6 text-center md:text-left">
+            <div className="flex justify-center md:justify-start mb-12">
+              <Image
+                src="/vihku%20logo.svg"
+                alt="Vihku logo"
+                width={220}
+                height={59}
+                className="h-14 w-auto"
+                priority
+              />
+            </div>
+            <h1 className="text-3xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+              Jagame <em className="font-semibold italic text-blue-600">sinu reklaamidega</em> tasuta vihikuid
+              gümnasistidele
+            </h1>
+          </div>
+          <div className="flex-1 md:mt-[8rem]">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src="/Group%2070.svg"
+              alt=""
+              width={960}
+              height={720}
+              className="w-full h-auto object-contain scale-110 origin-top"
+              priority
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
         </div>
-      </main>
-    </div>
-  );
+      </section>
+
+      <section className="border-b border-slate-200/80 bg-slate-50 py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-8">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:items-stretch">
+            <div className="flex flex-col justify-center">
+              <h2 className="text-3xl font-bold tracking-tight text-slate-900 mb-1">Mis on vihku?</h2>
+              <div className="h-1 w-12 rounded-full bg-blue-500 mb-6" aria-hidden />
+              <div className="mb-6 flex flex-wrap items-baseline gap-2 text-blue-600">
+                <span className="text-xl font-semibold sm:text-2xl text-slate-700">
+                  Iga aasta leiab omaniku
+                </span>
+                <AnimatedCounter
+                  to={20000}
+                  durationMs={2000}
+                  className="text-4xl font-extrabold sm:text-5xl text-blue-600"
+                />
+                <span className="text-xl font-semibold sm:text-2xl text-slate-700">
+                  vihikut
+                </span>
+              </div>
+              <p className="text-lg text-slate-600 leading-relaxed">
+                Vihku on tasuta vihik gümnasistidele, mida saame jagada tänu vihikutes olevatele reklaamidele.
+              </p>
+              <p className="mt-4 text-lg text-slate-600 leading-relaxed">
+                Vihkus on valemileht ja joonlaud. Vihkus on vaid kasulikud reklaamid: reklaamime vaid sotsiaalreklaame,
+                huviharidust ning edasiõppimisvõimalusi.
+              </p>
+            </div>
+            <div className="overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-slate-200/60">
+              <Image
+                src="/vihikud%20murus.jpeg"
+                alt="Vihikud murus"
+                width={800}
+                height={600}
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 border-b border-slate-200/80 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-8">
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 mb-1">Soovid hakata koostööpartneriks?</h2>
+          <div className="h-1 w-12 rounded-full bg-blue-500 mb-8" aria-hidden />
+          <div className="mt-10">
+            <h3 className="text-xl font-semibold text-slate-800 mb-2">Hinnakiri</h3>
+            <p className="mb-8 text-lg text-slate-600">
+              Hinnad on 5&nbsp;000 vihiku kaupa.
+            </p>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {[
+                { src: '/hinnakiri/esikaas.png', alt: 'Esikaas hinnakiri' },
+                { src: '/hinnakiri/tagakaas.png', alt: 'Tagakaas hinnakiri' },
+                { src: '/hinnakiri/tagakaane-sisekulg.png', alt: 'Tagakaane sisekülg hinnakiri' },
+                { src: '/hinnakiri/tavaleht.png', alt: 'Tavaleht hinnakiri' },
+                { src: '/hinnakiri/valemileht.png', alt: 'Valemileht hinnakiri' },
+                { src: '/hinnakiri/vaheleht.png', alt: 'Vaheleht hinnakiri' },
+              ].map(({ src, alt }) => (
+                <div key={src} className="overflow-hidden rounded-xl bg-slate-50 ring-1 ring-slate-200/60">
+                  <Image
+                    src={src}
+                    alt={alt}
+                    width={800}
+                    height={600}
+                    className="w-full h-auto"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 border-b border-slate-200/80 bg-slate-50">
+        <div className="max-w-5xl mx-auto px-4 sm:px-8">
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 mb-1">Eelnevad reklaampartnerid</h2>
+          <div className="h-1 w-12 rounded-full bg-blue-500 mb-8" aria-hidden />
+          <div className="mt-4">
+            <AutoScrollCarousel images={topRowLogos} wrapperClassName="w-full" />
+            <AutoScrollCarousel images={bottomRowLogos} wrapperClassName="w-full" />
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 border-b border-slate-200/80 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-8">
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 mb-1">Vihikute jagamine</h2>
+          <div className="h-1 w-12 rounded-full bg-blue-500 mb-8" aria-hidden />
+          <div className="space-y-10">
+            <div className="space-y-4 max-w-2xl">
+              <p className="text-lg text-slate-600 leading-relaxed">
+                Kaustikud jõuavad gümnaasiumiõpilasteni koostöös Eesti Õpilasesinduste Liiduga – pole vaja muretseda,
+                et Vihkud kapi peale tolmu koguma jäävad.
+              </p>
+              <p className="text-lg text-slate-600 leading-relaxed">
+                Paigutame vihikud hästi ligipääsetavatesse kohtadesse – raamatukogudesse, fuajeedesse, aatriumitesse ja
+                sagedamini kasutatavatesse koridoridesse –, et õpilased saaks neid vabalt võtta.
+              </p>
+            </div>
+
+            <div className="grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center">
+              <div className="overflow-hidden rounded-2xl bg-slate-100 ring-1 ring-slate-200/60 shadow-sm">
+                <Image
+                  src="/vihikud%20treffneris.jpg"
+                  alt="Vihikud koolis õpilastele kättesaadaval"
+                  width={900}
+                  height={600}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="space-y-4">
+                <p className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+                  Mõned koolid, kus Vihkud õpilasteni jõuavad
+                </p>
+                <AutoScrollCarousel images={schoolTopRow} wrapperClassName="w-full" />
+                <AutoScrollCarousel images={schoolBottomRow} wrapperClassName="w-full" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 border-b border-slate-200/80 bg-slate-50">
+        <div className="max-w-5xl mx-auto px-4 sm:px-8">
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 mb-1">Meie tiim</h2>
+          <div className="h-1 w-12 rounded-full bg-blue-500 mb-10" aria-hidden />
+          <div className="grid grid-cols-1 gap-12 sm:grid-cols-3">
+            {[
+              { src: '/meie fotod/august.jpg', name: 'August Roosi' },
+              { src: '/meie fotod/joonatan.jpg', name: 'Joonatan Ristmäe' },
+              { src: '/meie fotod/Salme.jpg', name: 'Salme Neeme' },
+            ].map(({ src, name }) => (
+              <div key={name} className="flex flex-col items-center text-center group">
+                <div className="h-40 w-40 overflow-hidden rounded-full bg-slate-200 ring-4 ring-white shadow-lg shadow-slate-200/50">
+                  <Image
+                    src={src}
+                    alt={name}
+                    width={320}
+                    height={320}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <p className="mt-5 text-lg font-semibold text-slate-800">{name}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <footer className="py-10 bg-slate-900 text-slate-300">
+        <div className="max-w-5xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+          <span className="font-medium text-slate-400">© {new Date().getFullYear()} Vihku</span>
+          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+            <a href="mailto:info@vihku.ee" className="hover:text-white transition-colors">
+              info@vihku.ee
+            </a>
+            <a href="tel:+37253048150" className="hover:text-white transition-colors">
+              +372 5304 8150
+            </a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  )
 }
