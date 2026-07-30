@@ -13,10 +13,10 @@ export default function Home() {
     { src: '/reklaampartnerid/bfm-kaksik-eng.svg', alt: 'BFM' }
   ]
   const bottomRowLogos =  [
-    { src: '/reklaampartnerid/okoloogia-ja-maateaduste-instituut.png', alt: 'Ökoloogia ja maateaduste instituut' },
+    { src: '/reklaampartnerid/okoloogia-ja-maateaduste-instituut.webp', alt: 'Ökoloogia ja maateaduste instituut' },
     { src: '/reklaampartnerid/johan_skytte.png', alt: 'Johan Skytte' },
     { src: '/reklaampartnerid/venividivici.png', alt: 'VeniVidiVici' },
-    { src: '/reklaampartnerid/üti.png', alt: 'ÜTI' },
+    { src: '/reklaampartnerid/üti.webp', alt: 'ÜTI' },
     { src: '/reklaampartnerid/tktk.png', alt: 'Tallinna Tehnikakõrgkool' },
     { src: '/reklaampartnerid/tallinna tervishoiu kõrgkool.png', alt: 'Tallinna Tervishoiu Kõrgkool' },
   ]
@@ -57,79 +57,82 @@ export default function Home() {
   const schoolBottomRow = schoolLogos.slice(schoolMidpoint)
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
-      <section className="border-b border-slate-200/80 bg-white">
-        <div className="mx-auto flex max-w-5xl flex-col items-center gap-10 px-4 py-24 md:flex-row md:items-start">
-          <div className="flex-1 space-y-6 text-center md:text-left">
-            <div className="flex justify-center md:justify-start mb-12">
+    <main className="min-h-screen bg-slate-100 text-slate-900">
+      <div className="border-b border-slate-200/80 bg-gradient-to-b from-slate-100 from-[35%] to-slate-200">
+        <section className="pb-8 md:pb-16">
+          <div className="mx-auto flex max-w-5xl flex-col items-center gap-10 px-4 pt-24 pb-8 md:flex-row md:items-start md:pb-0">
+            <div className="flex-1 space-y-6 text-center md:text-left">
+              <div className="flex justify-center md:justify-start mb-12">
+                <Image
+                  src="/vihku%20logo.svg"
+                  alt="Vihku logo"
+                  width={220}
+                  height={59}
+                  className="h-14 w-auto"
+                  priority
+                />
+              </div>
+              <h1 className="text-3xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+                Jagame <em className="font-semibold italic text-blue-600">sinu reklaamidega</em> tasuta vihikuid
+                gümnasistidele
+              </h1>
+            </div>
+            <div className="flex-1 md:mt-[8rem]">
               <Image
-                src="/vihku%20logo.svg"
-                alt="Vihku logo"
-                width={220}
-                height={59}
-                className="h-14 w-auto"
+                src="/Group%2070.web.svg"
+                alt=""
+                width={960}
+                height={720}
+                className="w-full h-auto object-contain scale-110 origin-top"
                 priority
               />
             </div>
-            <h1 className="text-3xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-              Jagame <em className="font-semibold italic text-blue-600">sinu reklaamidega</em> tasuta vihikuid
-              gümnasistidele
-            </h1>
           </div>
-          <div className="flex-1 md:mt-[8rem]">
-            <Image
-              src="/Group%2070.svg"
-              alt=""
-              width={960}
-              height={720}
-              className="w-full h-auto object-contain scale-110 origin-top"
-              priority
-            />
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="border-b border-slate-200/80 bg-slate-50 py-20">
-        <div className="mx-auto max-w-5xl px-4 sm:px-8">
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:items-stretch">
-            <div className="flex flex-col justify-center">
-              <h2 className="text-3xl font-bold tracking-tight text-slate-900 mb-1">Mis on vihku?</h2>
-              <div className="h-1 w-12 rounded-full bg-blue-500 mb-6" aria-hidden />
-              <div className="mb-6 flex flex-wrap items-baseline gap-2 text-blue-600">
-                <span className="text-xl font-semibold sm:text-2xl text-slate-700">
-                  Iga aasta leiab omaniku
-                </span>
-                <AnimatedCounter
-                  to={20000}
-                  durationMs={2000}
-                  className="text-4xl font-extrabold sm:text-5xl text-blue-600"
+        <section className="pt-4 pb-20 md:-mt-28 md:pt-0">
+          <div className="mx-auto max-w-5xl px-4 sm:px-8">
+            <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:items-start md:gap-12">
+              <div className="overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-slate-200/60 md:relative md:z-10">
+                <Image
+                  src="/vihikud-murus.webp"
+                  alt="Vihikud murus"
+                  width={1200}
+                  height={1600}
+                  sizes="(max-width: 768px) 100vw, 500px"
+                  className="h-auto w-full object-cover"
                 />
-                <span className="text-xl font-semibold sm:text-2xl text-slate-700">
-                  vihikut
-                </span>
               </div>
-              <p className="text-lg text-slate-600 leading-relaxed">
-                Vihku on tasuta vihik gümnasistidele, mida saame jagada tänu vihikutes olevatele reklaamidele.
-              </p>
-              <p className="mt-4 text-lg text-slate-600 leading-relaxed">
-                Vihkus on valemileht ja joonlaud. Vihkus on vaid kasulikud reklaamid: reklaamime vaid sotsiaalreklaame,
-                huviharidust ning edasiõppimisvõimalusi.
-              </p>
-            </div>
-            <div className="overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-slate-200/60">
-              <Image
-                src="/vihikud%20murus.jpeg"
-                alt="Vihikud murus"
-                width={800}
-                height={600}
-                className="h-full w-full object-cover"
-              />
+              <div className="flex flex-col justify-center md:pt-40">
+                <h2 className="text-3xl font-bold tracking-tight text-slate-900 mb-1">Mis on vihku?</h2>
+                <div className="h-1 w-12 rounded-full bg-blue-500 mb-6" aria-hidden />
+                <div className="mb-6 flex flex-wrap items-baseline gap-2 text-blue-600">
+                  <span className="text-xl font-semibold sm:text-2xl text-slate-700">
+                    Iga aasta leiab omaniku
+                  </span>
+                  <AnimatedCounter
+                    to={20000}
+                    durationMs={2000}
+                    className="text-4xl font-extrabold sm:text-5xl text-blue-600"
+                  />
+                  <span className="text-xl font-semibold sm:text-2xl text-slate-700">
+                    vihikut
+                  </span>
+                </div>
+                <p className="text-lg text-slate-600 leading-relaxed">
+                  Vihku on tasuta vihik gümnasistidele, mida saame jagada tänu vihikutes olevatele reklaamidele.
+                </p>
+                <p className="mt-4 text-lg text-slate-600 leading-relaxed">
+                  Vihkus on valemileht ja joonlaud. Vihkus on vaid kasulikud reklaamid: reklaamime vaid sotsiaalreklaame,
+                  huviharidust ning edasiõppimisvõimalusi.
+                </p>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      <section className="py-20 border-b border-slate-200/80 bg-white">
+      <section className="py-20 border-b border-slate-200/80 bg-slate-50">
         <div className="max-w-5xl mx-auto px-4 sm:px-8">
           <h2 className="text-3xl font-bold tracking-tight text-slate-900 mb-1">Soovid hakata koostööpartneriks?</h2>
           <div className="h-1 w-12 rounded-full bg-blue-500 mb-8" aria-hidden />
@@ -140,20 +143,22 @@ export default function Home() {
             </p>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {[
-                { src: '/hinnakiri/esikaas.png', alt: 'Esikaas hinnakiri' },
-                { src: '/hinnakiri/tagakaas.png', alt: 'Tagakaas hinnakiri' },
-                { src: '/hinnakiri/tagakaane-sisekulg.png', alt: 'Tagakaane sisekülg hinnakiri' },
-                { src: '/hinnakiri/tavaleht.png', alt: 'Tavaleht hinnakiri' },
-                { src: '/hinnakiri/valemileht.png', alt: 'Valemileht hinnakiri' },
-                { src: '/hinnakiri/vaheleht.png', alt: 'Vaheleht hinnakiri' },
+                { src: '/hinnakiri/esikaas.webp', alt: 'Esikaas hinnakiri' },
+                { src: '/hinnakiri/tagakaas.webp', alt: 'Tagakaas hinnakiri' },
+                { src: '/hinnakiri/tagakaane-sisekulg.webp', alt: 'Tagakaane sisekülg hinnakiri' },
+                { src: '/hinnakiri/tavaleht.webp', alt: 'Tavaleht hinnakiri' },
+                { src: '/hinnakiri/valemileht.webp', alt: 'Valemileht hinnakiri' },
+                { src: '/hinnakiri/vaheleht.webp', alt: 'Vaheleht hinnakiri' },
               ].map(({ src, alt }) => (
                 <div key={src} className="overflow-hidden rounded-xl bg-slate-50 ring-1 ring-slate-200/60">
                   <Image
                     src={src}
                     alt={alt}
-                    width={800}
-                    height={600}
+                    width={1200}
+                    height={650}
+                    sizes="(max-width: 768px) 100vw, 500px"
                     className="w-full h-auto"
+                    loading="lazy"
                   />
                 </div>
               ))}
@@ -162,7 +167,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-20 border-b border-slate-200/80 bg-slate-50">
+      <section className="py-20 border-b border-slate-200/80 bg-slate-100">
         <div className="max-w-5xl mx-auto px-4 sm:px-8">
           <h2 className="text-3xl font-bold tracking-tight text-slate-900 mb-1">Eelnevad reklaampartnerid</h2>
           <div className="h-1 w-12 rounded-full bg-blue-500 mb-8" aria-hidden />
@@ -173,7 +178,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-20 border-b border-slate-200/80 bg-white">
+      <section className="py-20 border-b border-slate-200/80 bg-slate-50">
         <div className="max-w-5xl mx-auto px-4 sm:px-8">
           <h2 className="text-3xl font-bold tracking-tight text-slate-900 mb-1">Vihikute jagamine</h2>
           <div className="h-1 w-12 rounded-full bg-blue-500 mb-8" aria-hidden />
@@ -192,11 +197,13 @@ export default function Home() {
             <div className="grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center">
               <div className="overflow-hidden rounded-2xl bg-slate-100 ring-1 ring-slate-200/60 shadow-sm">
                 <Image
-                  src="/vihikud%20treffneris.jpg"
+                  src="/vihikud%20treffneris.webp"
                   alt="Vihikud koolis õpilastele kättesaadaval"
-                  width={900}
-                  height={600}
+                  width={1000}
+                  height={1333}
+                  sizes="(max-width: 768px) 100vw, 400px"
                   className="h-full w-full object-cover"
+                  loading="lazy"
                 />
               </div>
               <div className="space-y-4">
@@ -211,24 +218,26 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-20 border-b border-slate-200/80 bg-slate-50">
+      <section className="py-20 border-b border-slate-200/80 bg-slate-100">
         <div className="max-w-5xl mx-auto px-4 sm:px-8">
           <h2 className="text-3xl font-bold tracking-tight text-slate-900 mb-1">Meie tiim</h2>
           <div className="h-1 w-12 rounded-full bg-blue-500 mb-10" aria-hidden />
           <div className="grid grid-cols-1 gap-12 sm:grid-cols-3">
             {[
-              { src: '/meie fotod/august.jpg', name: 'August Roosi' },
-              { src: '/meie fotod/joonatan.jpg', name: 'Joonatan Ristmäe' },
-              { src: '/meie fotod/Salme.jpg', name: 'Salme Neeme' },
+              { src: '/meie fotod/august.webp', name: 'August Roosi' },
+              { src: '/meie fotod/joonatan.webp', name: 'Joonatan Ristmäe' },
+              { src: '/meie fotod/Salme.webp', name: 'Salme Neeme' },
             ].map(({ src, name }) => (
               <div key={name} className="flex flex-col items-center text-center group">
                 <div className="h-40 w-40 overflow-hidden rounded-full bg-slate-200 ring-4 ring-white shadow-lg shadow-slate-200/50">
                   <Image
                     src={src}
                     alt={name}
-                    width={320}
-                    height={320}
+                    width={480}
+                    height={480}
+                    sizes="160px"
                     className="h-full w-full object-cover"
+                    loading="lazy"
                   />
                 </div>
                 <p className="mt-5 text-lg font-semibold text-slate-800">{name}</p>
