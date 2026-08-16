@@ -96,14 +96,14 @@ export default function AutoScrollCarousel({
       drag: true,
       mode: "free",
       slides: {
-        perView: 3,
-        spacing: 100,
+        perView: 2.6,
+        spacing: 12,
       },
       breakpoints: {
-        "(max-width: 640px)": {
+        "(min-width: 640px)": {
           slides: {
-            perView: 2,
-            spacing: 16,
+            perView: 3,
+            spacing: 32,
           },
         },
         "(min-width: 1024px)": {
@@ -120,7 +120,7 @@ export default function AutoScrollCarousel({
   if (!images.length) return null
 
   return (
-    <div className={wrapperClassName}>
+    <div className={`min-w-0 overflow-hidden ${wrapperClassName}`}>
       <div
         ref={sliderRef}
         className="keen-slider mx-auto max-w-6xl select-none"
@@ -130,13 +130,13 @@ export default function AutoScrollCarousel({
             key={`${image.src}-${index}`}
             className="keen-slider__slide flex items-center justify-center"
           >
-            <div className="flex h-20 w-full items-center justify-center sm:h-24 lg:h-28">
+            <div className="flex h-9 w-full items-center justify-center px-1 sm:h-20 lg:h-28">
               <Image
                 src={image.src}
                 alt={image.alt}
                 width={240}
                 height={120}
-                className="h-full w-auto object-contain pointer-events-none"
+                className="h-full w-auto max-w-full object-contain pointer-events-none"
                 draggable={false}
               />
             </div>

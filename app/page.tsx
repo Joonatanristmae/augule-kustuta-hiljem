@@ -194,19 +194,18 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center">
-              <div className="overflow-hidden rounded-2xl bg-slate-100 ring-1 ring-slate-200/60 shadow-sm">
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center">
+              <div className="relative min-w-0 w-full overflow-hidden rounded-2xl bg-slate-100 ring-1 ring-slate-200/60 shadow-sm aspect-[3/4]">
                 <Image
                   src="/vihikud%20treffneris.webp"
                   alt="Vihikud koolis õpilastele kättesaadaval"
-                  width={1000}
-                  height={1333}
+                  fill
                   sizes="(max-width: 768px) 100vw, 400px"
-                  className="h-full w-full object-cover"
+                  className="object-cover"
                   loading="lazy"
                 />
               </div>
-              <div className="space-y-4">
+              <div className="min-w-0 w-full overflow-hidden space-y-4">
                 <p className="text-sm font-semibold uppercase tracking-wider text-slate-500">
                   Mõned koolid, kus Vihkud õpilasteni jõuavad
                 </p>
